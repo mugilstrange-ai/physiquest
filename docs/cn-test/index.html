@@ -160,7 +160,7 @@ function pres(extra){ if (!S.room && !(LIVE.conn && LIVE.conn.open)) return; con
 
 function student(){
   sub.textContent = "Student";
-  const prev = store.get("cn1_result_873434");
+  const prev = store.get("cn1_result_873434_try2");
   if (prev && prev.code) { S.result = prev; return renderResult(); }
   const fsOK = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
   const touchSmall = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
@@ -328,7 +328,7 @@ async function submit(reason){
   const sig = (await sha(d.secret + "|" + JSON.stringify(body))).slice(0,12);
   const code = toB64u(body) + "." + sig;
   S.result = { name:S.name, score, total:d.q.length, reason, mal:!!S.mal, secs:body.d, code, vio:S.vio.length, ts:body.ts };
-  store.set("cn1_result_873434", S.result);
+  store.set("cn1_result_873434_try2", S.result);
   if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
   document.body.classList.remove("exam"); if (S.mark) S.mark.remove(); document.querySelectorAll(".modal").forEach(x => x.remove());
   pres({ st:"submitted", score, total:d.q.length, reason, rc:code, left:null });
